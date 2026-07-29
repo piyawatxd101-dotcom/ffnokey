@@ -1,0 +1,43 @@
+-- โหลด Rayfield Library
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+-- สร้างหน้าต่างหลัก (Window)
+local Window = Rayfield:CreateWindow({
+   Name = "fast flag by piya",
+   LoadingTitle = "กำลังโหลด fast flag by piya...",
+   LoadingSubtitle = "by piya",
+   ConfigurationSaving = { Enabled = false },
+   KeySystem = false
+})
+
+local MainTab = Window:CreateTab("Main", 4483362458)
+
+-- สร้าง Button (กดรันได้ครั้งเดียว)
+local Executed = false
+
+local Button = MainTab:CreateButton({
+   Name = "เปิดใช้งาน fast flag by piya",
+   Callback = function()
+      if not Executed then
+         Executed = true -- ล็อกไม่ให้กดซ้ำได้อีก
+         
+         Rayfield:Notify({
+            Title = "fast flag by piya",
+            Content = "เปิดใช้งานเรียบร้อยแล้ว!",
+            Duration = 3,
+            Image = 4483362458,
+         })
+         
+         pcall(function()
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/piyawatxd101-dotcom/fastfag/refs/heads/main/fastflag"))()
+         end)
+      else
+         Rayfield:Notify({
+            Title = "fast flag by piya",
+            Content = "สคริปต์ทำงานอยู่แล้ว ไม่สามารถกดซ้ำได้!",
+            Duration = 3,
+            Image = 4483362458,
+         })
+      end
+   end,
+})
